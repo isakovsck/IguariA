@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - IguariA</title>
+    <link rel="stylesheet" href="./css/estilo.css">
+    <link rel="icon" type="image/png" href="./assets/iguaria_icone_IA.png">
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="index.html"><img src="./assets/iguaria_logo.png" alt="Logo"></a>
+        <div class="topo-usuario">
+            <span id="email-usuario" class="texto-suave"></span>
+            <button type="button" id="botao-sair" class="botao botao-contorno">Sair</button>
+        </div>
+    </header>
+
+    <!-- O painel começa escondido e só aparece depois de confirmar o login -->
+    <main id="painel" class="painel">
+        <nav class="menu-lateral">
+            <button type="button" id="menu-listar" class="menu-opcao ativo">Listar produtos</button>
+            <button type="button" id="menu-cadastrar" class="menu-opcao">Cadastrar produtos</button>
+        </nav>
+
+        <div class="painel-conteudo">
+            <p id="mensagem" class="mensagem" hidden></p>
+
+            <section id="tela-lista">
+                <h2>Produtos cadastrados</h2>
+                <p id="aviso" class="aviso">Carregando...</p>
+                <ul id="lista-produto" class="lista-admin"></ul>
+            </section>
+
+            <section id="tela-formulario" hidden>
+                <form id="form-produto" class="cartao formulario">
+                    <h2 id="titulo-form">Novo Produto</h2>
+
+                    <label for="nome">Nome</label>
+                    <input type="text" name="nome" id="nome" required maxlength="80">
+
+                    <label for="descricao">Descrição</label>
+                    <textarea name="descricao" id="descricao" rows="3" required maxlength="300"></textarea>
+
+                    <div class="duas-colunas">
+                        <div>
+                            <label for="preco">Preço (R$)</label>
+                            <input type="number" name="preco" id="preco" min="0" step="0.01" required>
+                        </div>
+
+                        <div>
+                            <label for="quantidade">Quantidade</label>
+                            <input type="number" name="quantidade" id="quantidade" min="0" step="1" required>
+                        </div>
+                    </div>
+
+                    <label for="img">Link da foto</label>
+                    <input type="url" name="img" id="img" placeholder="https://..." required>
+
+                    <p class="dica">Cole o endereço de uma img da internet</p>
+
+                    <label for="colecao">Coleção</label>
+                    <input type="text" name="colecao" id="colecao" required maxlength="60">
+
+                    <fieldset class="tamanhos">
+                        <legend>Tamanhos</legend>
+                        <label><input type="checkbox" name="tamanhos" value="PP"> PP</label>
+                        <label><input type="checkbox" name="tamanhos" value="P"> P</label>
+                        <label><input type="checkbox" name="tamanhos" value="M"> M</label>
+                        <label><input type="checkbox" name="tamanhos" value="G"> G</label>
+                        <label><input type="checkbox" name="tamanhos" value="GG"> GG</label>
+                    </fieldset>
+
+                    <div class="acoes">
+                        <button type="submit" id="botao-salvar" class="botao">Cadastrar produto</button>
+                        <button type="button" id="botao-cancelar" class="botao botao-contorno">Cancelar </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <template id="modelo-item">
+        <li class="item-admin">
+            <img class="item-foto" alt="">
+            <div class="item-admin-info">
+                <strong class="item-nome"></strong>
+                <span class="item-detalhes"></span>
+            </div>
+
+            <div class="item-admin-acoes">
+                <button type="button" class="botao botao-contorno botao-pequeno botao-editar">Editar</button>
+                <button type="button" class="botao botao-perigo botao-pequeno botao-excluir">Excluir</button>
+            </div>
+        </li>
+    </template>
+
+    <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

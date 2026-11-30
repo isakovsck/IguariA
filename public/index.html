@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IguariA</title>
+    <link rel="stylesheet" href="./css/estilo.css">
+    <link rel="icon" type="image/png" href="./assets/iguaria_icone_IA.png">
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="#"><img src="./assets/iguaria_logo.png" alt="Logo"></a>
+        <a class="botao botao-contorno" href="login.html">Área de adiministrador</a>
+    </header>
+
+    <main>
+        <section class="destaque">
+            <h1>A maior loja de roupa de IA do Brasil</h1>
+            <p>Veja os produtos disponíveis e encontre o que procura.</p>
+        </section>
+
+        <section class="conteudo">
+            <p id="aviso" class="aviso">Carregando produtos...</p>
+            <div id="lista-produtos" class="grade"></div>
+        </section>
+
+        <footer class="rodape">Projeto de estudo HTML, CSS, JS/TS, Express e Firebase</footer>
+    </main>
+
+    <template id="modelo-produto">
+        <article class="produto">
+            <img class="produto-foto" alt="">
+            <div class="produto-corpo">
+                <h3 class="produto-nome"></h3>
+                <p class="produto-descricao"></p>
+                <p class="produto-tamanhos"></p>
+                <div class="produto-rodape">
+                    <span class="preco"></span>
+                    <span class="etiqueta"></span>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <script src="./js/index.js"></script>
+    
+</body>
+</html>
