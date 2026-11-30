@@ -7,6 +7,10 @@ const PORTA = 3000;
 app.use(express.json());
 app.use(express.static("Public"));
 
+app.get("/", (req, res) => {
+    res.redirect("/index.html");
+});
+
 const produtos = db.collection("produtos")
 
 interface Produto {
